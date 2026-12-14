@@ -18,9 +18,14 @@ ALLOWED_HOSTS = config(
 RENDER_EXTERNAL_HOSTNAME = os.getenv('RENDER_EXTERNAL_HOSTNAME')
 if RENDER_EXTERNAL_HOSTNAME:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
-    CSRF_TRUSTED_ORIGINS = [f'https://{RENDER_EXTERNAL_HOSTNAME}']
 
-INTERNAL_IPS = ["127.0.0.1", "localhost"]
+ALLOWED_HOSTS.append('.trycloudflare.com')
+ALLOWED_HOSTS.append('.ngrok-free.dev')
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.trycloudflare.com',
+    'https://*.ngrok-free.dev',
+]
 
 INSTALLED_APPS = [
     'jazzmin',
@@ -72,31 +77,10 @@ JAZZMIN_SETTINGS = {
 }
 
 JAZZMIN_UI_TWEAKS = {
-#  Light themes
-    # "theme" : "flatly",
-    # "theme" : "simplex",
-    # "theme" : "cerulean",
-    # "theme" : "cosmo",
-    # "theme" : "journal",
-    # "theme" : "litera",
-    # "theme" : "lumen",
-    # "theme" : "lux",
-    # "theme" : "materia",
-    # "theme" : "minty",
-    # "theme" : "pulse",
-    # "theme" : "sandstone",
-    # "theme" : "simplex",
-    # "theme" : "sketchy",
-    # "theme" : "spacelab",
-    # "theme" : "united",
-    # "theme" : "yeti",
-    #  Dark themes
     "theme": "darkly",
-    # "theme" : "slate",
-    # "theme" : "cyborg",
-    # "theme" : "solar",
-    # "theme" : "superhero",
-    # 'mode_theme': 'superhero',
+    'default_theme_mode': 'dark',
+    'navbar': 'navbar-dark navbar-gray-dark',
+    'sidebar': 'sidebar-dark-primary',
     'navbar_small_text': False,
     'footer_small_text': False,
     'sidebar_nav_small_text': False,
@@ -105,8 +89,8 @@ JAZZMIN_UI_TWEAKS = {
     'sidebar_nav_child_indent': True,
     'sidebar_nav_compact_style': True,
     'button_classes': {
-        'primary': 'btn-outline-primary',
-        'secondary': 'btn-outline-secondary',
+        'primary': 'btn-primary',
+        'secondary': 'btn-secondary',
         'info': 'btn-info',
         'success': 'btn-success',
         'warning': 'btn-warning',
@@ -222,7 +206,7 @@ USE_I18N = True
 
 USE_TZ = True
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 STORAGES = {
     'default': {
